@@ -1,0 +1,29 @@
+:root{--navy:#07122b;--emerald:#0d5c4a;--gold:#e8c675;--snow:#f7f5ee}
+*{box-sizing:border-box;margin:0}
+[hidden]{display:none!important}
+body{min-height:100vh;min-height:100dvh;display:grid;place-items:center;padding:max(16px,env(safe-area-inset-top)) 16px max(16px,env(safe-area-inset-bottom));color:var(--snow);font:400 1rem/1.7 Manrope,system-ui,sans-serif;text-align:center;background:radial-gradient(ellipse at 50% 115%,var(--emerald),transparent 65%),var(--navy) fixed}
+canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:2}
+main{position:relative;width:min(100%,640px);padding:clamp(48px,9vw,72px) clamp(20px,6vw,56px) 36px;border-radius:320px 320px 16px 16px;border:1px solid var(--gold);outline:1px solid #e8c67555;outline-offset:7px;background:linear-gradient(#0c1e42e6,#0a2b30e6);box-shadow:0 0 80px #e8c67526;animation:in 1.4s ease both}
+.year{font:700 clamp(5rem,27vw,10rem)/1 "Cormorant Garamond",Georgia,serif;font-variant-numeric:lining-nums;display:flex;justify-content:center}
+.year span{background:linear-gradient(110deg,#a97c32 20%,#fff3c4 45%,#e8c675 60%,#a97c32 85%) 0/250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 14px #e8c67566);animation:shine 5s linear infinite}
+.play .year span{animation:rise 1s cubic-bezier(.2,1.4,.4,1) both,shine 5s linear infinite}
+.year span:nth-child(2){animation-delay:.12s!important}.year span:nth-child(3){animation-delay:.24s!important}.year span:nth-child(4){animation-delay:.36s!important}
+h1{font:500 clamp(1.9rem,7vw,3rem)/1.15 "Cormorant Garamond",Georgia,serif;margin:8px 0 20px;text-wrap:balance}
+.message p{margin-bottom:14px}
+.message>*{animation:in .9s .5s ease both}
+.message>:nth-child(2){animation-delay:.9s}.message>ul{animation:none}.message>:nth-child(n+4){animation-delay:2.2s}
+ul{list-style:none;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:4px;margin:22px 0;font:700 1.9rem/1.6 "Cormorant Garamond",Georgia,serif;color:var(--gold)}
+li{text-shadow:0 0 18px #e8c67588;animation:in .8s calc(1.3s + var(--i)*.2s) ease both}
+.hint{font-size:.85rem;opacity:.75}
+.actions{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+button{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:12px 24px;border-radius:99px;border:1px solid var(--gold);background:transparent;color:var(--snow);font:600 .95rem Manrope,system-ui,sans-serif;cursor:pointer;transition:transform .25s,box-shadow .25s}
+.gold{background:linear-gradient(120deg,#f6e2a6,#c99b45);color:var(--navy)}
+button:hover{transform:translateY(-2px);box-shadow:0 6px 28px #e8c67566}
+button:focus-visible{outline:3px solid #fff;outline-offset:3px}
+button svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#open{margin-top:18px}
+#status{min-height:1.7em;margin:10px 0 0;font-size:.85rem;overflow-wrap:anywhere}
+@keyframes in{from{opacity:0;transform:translateY(18px)}}
+@keyframes rise{from{opacity:0;transform:translateY(40px) scale(.6)}}
+@keyframes shine{to{background-position:-250% 0}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}

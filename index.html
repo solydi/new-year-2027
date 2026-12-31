@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>З Новим 2027 роком!</title>
+<meta name="description" content="Святкова інтерактивна листівка з побажаннями миру, щастя, здоров’я та перемог.">
+<meta name="theme-color" content="#07122b">
+<link rel="canonical" href="https://USERNAME.github.io/REPOSITORY/">
+<meta property="og:type" content="website"><meta property="og:locale" content="uk_UA">
+<meta property="og:title" content="З Новим 2027 роком!">
+<meta property="og:description" content="Для вас є святкова листівка. Відкрийте її ✨">
+<meta property="og:url" content="https://USERNAME.github.io/REPOSITORY/">
+<meta property="og:image" content="https://USERNAME.github.io/REPOSITORY/og.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;700&family=Manrope:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="sky" aria-hidden="true"></canvas>
+<main id="card">
+  <p class="year" aria-label="2027"><span>2</span><span>0</span><span>2</span><span>7</span></p>
+  <h1>З Новим 2027 роком!</h1>
+  <section class="closed">
+    <p>Для вас є святкове послання</p>
+    <button id="open" class="gold">Відкрити привітання</button>
+  </section>
+  <section class="message" hidden tabindex="-1">
+    <p>Нехай новий рік увійде у ваш дім тихим світлом надії. Нехай добро повертається до вас, натхнення знаходить щоранку, а нові можливості відчиняють двері туди, куди давно кличе серце.</p>
+    <p>Нехай мрії стають планами, а плани — щасливими спогадами.</p>
+    <ul>
+      <li style="--i:0">Миру</li><li style="--i:1">Щастя</li><li style="--i:2">Здоров’я</li><li style="--i:3">Перемог</li>
+    </ul>
+    <p class="hint">Торкніться неба, щоб запалити салют</p>
+    <div class="actions">
+      <button id="replay" class="gold"><svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>Повторити</button>
+      <button id="copy"><svg viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>Скопіювати посилання</button>
+    </div>
+    <p id="status" role="status"></p>
+  </section>
+</main>
+<script src="script.js" defer></script>
+</body>
+</html>
