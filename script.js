@@ -46,15 +46,68 @@ function burst(x, y) {
   }
 }
 
-function play() {
-  timers.forEach(clearTimeout);
-  closed.hidden = true; message.hidden = true; card.classList.remove('play');
-  void card.offsetWidth; // перезапуск CSS-анімацій
+let audio, beat, step = 0, loud = true;
+
+function tone(type, from, to, len, vol) {
+  const t = audio.currentTime, o = audio.createOscillator(), g = audio.createGain();
+  o.type = type;
+  o.frequency.setValueAtTime(from, t);
+  o.frequency.exponentialRampToValueAtTime(to, t + len);
+  g.gain.setValueAtTime(vol, t);
+  g.gain.exponentialRampToValueAtTime(.001, t + len);
+  o.connect(g).connect(audio.destination);
+  o.start(t); o.stop(t + len);
+}
+
+function music() {
+  clearInterval(beat);
+  $('#sound').textContent = loud ? '🔊 Біт увімкнено' : '🔇 Біт вимкнено';
+  const Audio = window.AudioContext || window.webkitAudioContext;
+  if (!loud || !Audio) return;
+  audio ||= new Audio(); audio.resume();
+  beat = setInterval(() => {
+    if (document.hidden) return;
+    const i = step++ % 32;
+    if (i % 2 === 0) tone('sine', 150, 45, .2, .5);
+    else {
+      const bass = [55, 55, 65.4, 49][i / 8 | 0] * 2;
+      tone('sawtooth', bass, bass, .18, .09);
+      tone('square', 7000, 5000, .04, .025);
+    }
+    if ([2, 5, 7].includes(i % 8)) {
+      const n = [440, 523, 659, 784][(i / 2 | 0) % 4];
+      tone('triangle', n, n, .15, .1);
+    }
+  }, 234);
+}
+
+function slam(text) {
+  const el = $('#slam');
+  el.textContent = text; el.className = '';
+  void el.offsetWidth;
+  el.className = 'go';
+}
+
+function volley(n) {
+  for (let i = 0; i < n; i++) burst(w * (.1 + Math.random() * .8), h * (.08 + Math.random() * .6));
+}
+
+function reveal() {
   message.hidden = false; card.classList.add('play');
-  $('#status').textContent = '';
   message.focus({ preventScroll: true });
-  scrollTo({ top: 0, behavior: calm ? 'auto' : 'smooth' });
-  timers = [0, 350, 700, 1300, 2000].map(ms => setTimeout(() => burst(w * (.15 + Math.random() * .7), h * (.1 + Math.random() * .35)), ms));
+  volley(6);
+  timers.push(setInterval(() => volley(2), 940));
+}
+
+function play() {
+  timers.forEach(clearTimeout); timers = [];
+  closed.hidden = true; message.hidden = true; card.classList.remove('play');
+  $('#status').textContent = '';
+  music();
+  scrollTo({ top: 0 });
+  if (calm) return reveal();
+  ['3', '2', '1', 'ПОГНАЛИ!'].forEach((text, i) => timers.push(setTimeout(() => { slam(text); volley(i === 3 ? 5 : 1); }, i * 700)));
+  timers.push(setTimeout(reveal, 2800));
 }
 
 async function copy() {
@@ -84,3 +137,5 @@ addEventListener('resize', resize);
 system.addEventListener('change', () => { calm = system.matches; motion(); });
 $('#motion').addEventListener('click', () => { calm = !calm; motion(); if (!calm && !message.hidden) play(); });
 resize(); motion();
+$('#sound').addEventListener('click', () => { loud = !loud; music(); });
+document.addEventListener('visibilitychange', () => { if (audio) document.hidden ? audio.suspend() : audio.resume(); });

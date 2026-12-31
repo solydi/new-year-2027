@@ -28,3 +28,11 @@ button svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;s
 @keyframes shine{to{background-position:-250% 0}}
 .calm *{animation:none!important;transition:none!important}
 #motion{margin-top:16px}
+
+body{background:radial-gradient(ellipse at 10% 0,#7b1fa2aa,transparent 55%),radial-gradient(ellipse at 100% 100%,#ff3d7f88,transparent 55%),var(--navy) fixed;overflow-x:hidden}
+.play .year{animation:beat .47s 1.4s infinite}
+li:nth-child(odd){color:#ff7aa8}li:nth-child(even){color:#6fffd0}
+#slam{position:fixed;inset:0;z-index:3;display:grid;place-items:center;pointer-events:none;opacity:0;font:800 clamp(3rem,16vw,11rem)/1 Manrope,system-ui,sans-serif;color:#fff;text-shadow:0 0 20px #ff3d7f,0 0 60px #ff3d7f}
+#slam.go{animation:slam .7s ease-out}
+@keyframes slam{0%{opacity:0;transform:scale(3)}25%,70%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(.8)}}
+@keyframes beat{30%{transform:scale(1.07)}}
