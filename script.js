@@ -1,10 +1,12 @@
 const $ = s => document.querySelector(s);
 const canvas = $('#sky'), ctx = canvas.getContext('2d');
 const card = $('#card'), closed = $('.closed'), message = $('.message');
-const calm = matchMedia('(prefers-reduced-motion: reduce)');
+const system = matchMedia('(prefers-reduced-motion: reduce)');
+let calm = system.matches;
 let w, h, flakes = [], sparks = [], frame, timers = [];
 
 function resize() {
+  if (w === innerWidth && h >= innerHeight) return; // панель браузера на телефоні
   const d = Math.min(devicePixelRatio || 1, 2);
   w = innerWidth; h = innerHeight;
   canvas.width = w * d; canvas.height = h * d;
@@ -36,7 +38,7 @@ function draw(t) {
 }
 
 function burst(x, y) {
-  if (calm.matches) return;
+  if (calm) return;
   const color = ['#ffe7a3', '#e8c675', '#6fe0bd', '#fff'][Math.random() * 4 | 0];
   for (let i = 0; i < 60 && sparks.length < 500; i++) {
     const a = Math.random() * Math.PI * 2, v = Math.random() * 3.5 + .8;
@@ -51,7 +53,7 @@ function play() {
   message.hidden = false; card.classList.add('play');
   $('#status').textContent = '';
   message.focus({ preventScroll: true });
-  scrollTo({ top: 0, behavior: calm.matches ? 'auto' : 'smooth' });
+  scrollTo({ top: 0, behavior: calm ? 'auto' : 'smooth' });
   timers = [0, 350, 700, 1300, 2000].map(ms => setTimeout(() => burst(w * (.15 + Math.random() * .7), h * (.1 + Math.random() * .35)), ms));
 }
 
@@ -66,8 +68,11 @@ async function copy() {
 }
 
 function motion() {
+  document.documentElement.classList.toggle('calm', calm);
+  $('#motion').hidden = !system.matches;
+  $('#motion').textContent = calm ? 'Увімкнути анімації' : 'Вимкнути анімації';
   cancelAnimationFrame(frame); sparks = [];
-  if (calm.matches) ctx.clearRect(0, 0, w, h);
+  if (calm) ctx.clearRect(0, 0, w, h);
   else frame = requestAnimationFrame(draw);
 }
 
@@ -76,5 +81,6 @@ $('#replay').addEventListener('click', play);
 $('#copy').addEventListener('click', copy);
 addEventListener('pointerdown', e => { if (!message.hidden && !e.target.closest('button')) burst(e.clientX, e.clientY); });
 addEventListener('resize', resize);
-calm.addEventListener('change', motion);
+system.addEventListener('change', () => { calm = system.matches; motion(); });
+$('#motion').addEventListener('click', () => { calm = !calm; motion(); if (!calm && !message.hidden) play(); });
 resize(); motion();
