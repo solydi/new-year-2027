@@ -46,7 +46,7 @@ function burst(x, y) {
   }
 }
 
-let audio, beat, step = 0, loud = true;
+let audio, beat, step = 0;
 
 function tone(type, from, to, len, vol) {
   const t = audio.currentTime, o = audio.createOscillator(), g = audio.createGain();
@@ -61,9 +61,8 @@ function tone(type, from, to, len, vol) {
 
 function music() {
   clearInterval(beat);
-  $('#sound').textContent = loud ? '🔊 Біт увімкнено' : '🔇 Біт вимкнено';
   const Audio = window.AudioContext || window.webkitAudioContext;
-  if (!loud || !Audio) return;
+  if (!Audio) return;
   audio ||= new Audio(); audio.resume();
   beat = setInterval(() => {
     if (document.hidden) return;
@@ -137,5 +136,4 @@ addEventListener('resize', resize);
 system.addEventListener('change', () => { calm = system.matches; motion(); });
 $('#motion').addEventListener('click', () => { calm = !calm; motion(); if (!calm && !message.hidden) play(); });
 resize(); motion();
-$('#sound').addEventListener('click', () => { loud = !loud; music(); });
 document.addEventListener('visibilitychange', () => { if (audio) document.hidden ? audio.suspend() : audio.resume(); });
